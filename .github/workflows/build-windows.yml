@@ -1,0 +1,39 @@
+name: Build KatBridge PC (Tauri, Windows)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate icons
+        shell: pwsh
+        run: |
+          python -m pip install --quiet pillow
+          python icons/generate_icon.py
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+      - name: Build Tauri app (exe + NSIS/MSI installers)
+        run: cargo tauri build
+        working-directory: src-tauri
+      - name: Collect artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item src-tauri/target/release/KatBridge.exe dist/ -ErrorAction SilentlyContinue
+          Copy-Item src-tauri/target/release/katbridge.exe dist/KatBridge.exe -ErrorAction SilentlyContinue
+          Get-ChildItem src-tauri/target/release/bundle -Recurse -Include *.exe,*.msi |
+            ForEach-Object { Copy-Item $_.FullName dist/ }
+          Get-ChildItem dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KatBridge-Windows
+          path: dist/*
+          if-no-files-found: error
