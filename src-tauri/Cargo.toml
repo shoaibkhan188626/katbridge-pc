@@ -1,6 +1,6 @@
 [package]
 name = "katbridge"
-version = "2.0.0"
+version = "2.1.0"
 description = "KatBridge PC — Catherine chat + phone/PC control over Tailscale"
 authors = ["Shoaib Ullah Khan"]
 edition = "2021"

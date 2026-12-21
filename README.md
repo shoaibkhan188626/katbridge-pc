@@ -53,3 +53,12 @@ cd src-tauri; cargo tauri build
 cd src-tauri && cargo tauri dev   # needs Tauri system deps per OS
 node --check ../src/app.js        # frontend syntax
 ```
+
+
+## v2.1.0 — feature pack (same luxury Prism design as Android)
+- **Today**: Nanded weather + Salah countdown (live, via phone `/weather` `/salah`), quick actions, habits + spending glance.
+- **Music**: phone remote (`/media`, `/volume`) + local downloaded-files player (playlist, shuffle/repeat, seek, visualizer). Nothing streams.
+- **Notes / Expenses / Habits**: synced with phone Life endpoints, local note fallback when phone offline.
+- **Monitor**: live CPU/RAM/disk/uptime/top processes, network up/down speed, phone ping, sparklines.
+- **Screenshot tools**: PC capture to Pictures\KatBridge + clipboard, phone capture, Windows snip.
+- **Clipboard history**: PC clipboard watcher (local only, 50 items), copy back / send to phone.
