@@ -14,6 +14,12 @@ jobs:
         run: |
           python -m pip install --quiet pillow
           python icons/generate_icon.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install frontend dependencies (React + Tailwind + shadcn/ui)
+        run: npm ci
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -26,14 +32,14 @@ jobs:
       - name: Collect artifacts
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item src-tauri/target/release/KatBridge.exe dist/ -ErrorAction SilentlyContinue
-          Copy-Item src-tauri/target/release/katbridge.exe dist/KatBridge.exe -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force dist-artifacts | Out-Null
+          Copy-Item src-tauri/target/release/KatBridge.exe dist-artifacts/ -ErrorAction SilentlyContinue
+          Copy-Item src-tauri/target/release/katbridge.exe dist-artifacts/KatBridge.exe -ErrorAction SilentlyContinue
           Get-ChildItem src-tauri/target/release/bundle -Recurse -Include *.exe,*.msi |
-            ForEach-Object { Copy-Item $_.FullName dist/ }
-          Get-ChildItem dist
+            ForEach-Object { Copy-Item $_.FullName dist-artifacts/ }
+          Get-ChildItem dist-artifacts
       - uses: actions/upload-artifact@v4
         with:
           name: KatBridge-Windows
-          path: dist/*
+          path: dist-artifacts/*
           if-no-files-found: error

@@ -1,7 +1,7 @@
-# KatBridge PC (Tauri) — v2.0.0
+# KatBridge PC (Tauri) — v2.2.0
 
 Native Windows app: Catherine chat + call screen + phone/PC control over
-Tailscale. No browser. Tauri (Rust backend + vanilla HTML/CSS/JS frontend),
+Tailscale. No browser. Tauri (Rust backend + React + Tailwind CSS + shadcn/ui frontend),
 Prism/macOS look with luxury polish — near-black `#0B0B10`, glass cards,
 violet `#6C5CE7`, gradient accents, soft shadows, smooth motion.
 
@@ -50,8 +50,9 @@ cd src-tauri; cargo tauri build
 ## Dev
 
 ```bash
-cd src-tauri && cargo tauri dev   # needs Tauri system deps per OS
-node --check ../src/app.js        # frontend syntax
+npm install && npm run dev        # frontend only (Vite, port 5173)
+npm run build                     # frontend production build -> dist/
+cd src-tauri && cargo tauri dev   # full app, needs Tauri system deps per OS
 ```
 
 
@@ -62,3 +63,11 @@ node --check ../src/app.js        # frontend syntax
 - **Monitor**: live CPU/RAM/disk/uptime/top processes, network up/down speed, phone ping, sparklines.
 - **Screenshot tools**: PC capture to Pictures\KatBridge + clipboard, phone capture, Windows snip.
 - **Clipboard history**: PC clipboard watcher (local only, 50 items), copy back / send to phone.
+
+## v2.2.0 — React + Tailwind + shadcn/ui frontend
+- Frontend rebuilt from vanilla HTML/CSS/JS to **React 19 + Vite + Tailwind CSS v4 + shadcn/ui** (new-york style, `components.json`, components in `src/components/ui/`: sidebar, card, button, input, textarea, switch, dialog, tabs, badge, slider, progress, separator, command palette).
+- **Ctrl+K command palette** (shadcn Command / cmdk): jump to any page or run quick actions (ring, torch, vibrate, DND, lock PC, play/pause).
+- Same luxury Prism/macOS design tokens as Android (near-black `#0B0B10`, glass cards, violet `#6C5CE7`, indigo selected pill), now expressed as shadcn CSS variables in `src/index.css`.
+- All v2.1 features preserved: chat, call, Today (weather/Salah/quick actions), music (phone remote + local downloaded-files player), notes, expenses, habits, dashboard/phone/PC controls, monitor + screenshot tools, clipboard history, settings, tray.
+- English only throughout the UI.
+- Build: GitHub Actions runs `npm ci` then `cargo tauri build` (Tauri `beforeBuildCommand` runs the Vite build into `dist/`).

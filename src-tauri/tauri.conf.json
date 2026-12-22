@@ -1,1 +1,49 @@
-{"$schema": "https://schema.tauri.app/config/2", "app": {"security": {"csp": null}, "windows": [{"backgroundColor": "#0B0B10", "center": true, "fullscreen": false, "height": 780, "minHeight": 600, "minWidth": 900, "resizable": true, "title": "KatBridge", "width": 1180}], "withGlobalTauri": true}, "build": {"frontendDist": "../src"}, "bundle": {"active": true, "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"], "targets": ["nsis", "msi"], "windows": {"nsis": {"installMode": "currentUser"}}}, "identifier": "com.kat.bridge.pc", "productName": "KatBridge", "version": "2.1.0"}
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "security": {
+      "csp": null
+    },
+    "windows": [
+      {
+        "backgroundColor": "#0B0B10",
+        "center": true,
+        "fullscreen": false,
+        "height": 780,
+        "minHeight": 600,
+        "minWidth": 900,
+        "resizable": true,
+        "title": "KatBridge",
+        "width": 1180
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "build": {
+    "beforeDevCommand": "node -e \"const{execSync}=require('child_process');const fs=require('fs');const cwd=fs.existsSync('package.json')?'.':'..';execSync('npm run dev',{cwd,stdio:'inherit'})\"",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "node -e \"const{execSync}=require('child_process');const fs=require('fs');const cwd=fs.existsSync('package.json')?'.':'..';execSync('npm run build',{cwd,stdio:'inherit'})\"",
+    "frontendDist": "../dist"
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "identifier": "com.kat.bridge.pc",
+  "productName": "KatBridge",
+  "version": "2.2.0"
+}
