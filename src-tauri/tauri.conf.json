@@ -20,9 +20,9 @@
     "withGlobalTauri": true
   },
   "build": {
-    "beforeDevCommand": "node -e \"const{execSync}=require('child_process');const fs=require('fs');const cwd=fs.existsSync('package.json')?'.':'..';execSync('npm run dev',{cwd,stdio:'inherit'})\"",
+    "beforeDevCommand": "npm --prefix .. run dev",
     "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "node -e \"const{execSync}=require('child_process');const fs=require('fs');const cwd=fs.existsSync('package.json')?'.':'..';execSync('npm run build',{cwd,stdio:'inherit'})\"",
+    "beforeBuildCommand": "npm --prefix .. run build",
     "frontendDist": "../dist"
   },
   "bundle": {
