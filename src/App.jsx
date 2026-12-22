@@ -15,7 +15,6 @@ import {
   Flame,
   Heart,
   LayoutDashboard,
-  Lock,
   MessageCircle,
   Monitor,
   Moon,
@@ -69,7 +68,7 @@ import CallView from "@/views/Call";
 import TodayView from "@/views/Today";
 import MusicView from "@/views/Music";
 import { NotesView, ExpensesView, HabitsView } from "@/views/Life";
-import { DashboardView, PhoneView, PcView } from "@/views/Devices";
+import { DashboardView, PhoneView } from "@/views/Devices";
 import MonitorView from "@/views/Monitor";
 import ClipboardView from "@/views/Clipboard";
 import SettingsView from "@/views/Settings";
@@ -100,7 +99,6 @@ const NAV = [
     items: [
       { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
       { id: "phone", label: "Phone", icon: Smartphone, badgeKey: "phone" },
-      { id: "pc", label: "PC", icon: Monitor, badgeKey: "pc" },
       { id: "monitor", label: "Monitor", icon: Activity, badgeKey: "monitor" },
     ],
   },
@@ -352,11 +350,6 @@ export default function App() {
       },
     },
     {
-      label: "Lock PC",
-      icon: Lock,
-      run: () => act("PC locked", async () => { await ps("rundll32.exe user32.dll,LockWorkStation; 'locked'"); return "PC locked"; }),
-    },
-    {
       label: "Play / pause phone music",
       icon: Play,
       run: () => act("Phone music", async () => { await phonePost("/media", { action: "playpause" }); return "Sent: playpause"; }),
@@ -378,7 +371,6 @@ export default function App() {
     habits: <HabitsView />,
     dashboard: <DashboardView />,
     phone: <PhoneView />,
-    pc: <PcView />,
     monitor: <MonitorView />,
     clipboard: <ClipboardView />,
     settings: <SettingsView />,

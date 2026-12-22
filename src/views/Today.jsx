@@ -4,7 +4,6 @@ import {
   Camera,
   CloudSun,
   Flame,
-  Lock,
   MessageCircle,
   Moon,
   Play,
@@ -121,12 +120,6 @@ export default function TodayView() {
         setDndOn(on);
         await phonePost("/dnd", { on });
       },
-    },
-    {
-      icon: Lock,
-      title: "Lock PC",
-      desc: "Lock this computer",
-      run: () => ps("rundll32.exe user32.dll,LockWorkStation; 'locked'"),
     },
     { icon: Camera, title: "PC screenshot", desc: "Save + copy", run: () => pcScreenshot(ps) },
     {

@@ -1,4 +1,8 @@
-# KatBridge PC (Tauri) — v2.2.0
+# KatBridge PC (Tauri) — v2.2.1
+
+## v2.2.1
+
+- Removed the PC self-control card/page from the PC app (lock, volume/media keys, app launchers, Tailscale toggles, shutdown/restart). Phone controls, Today, Music, Notes/Expenses/Habits, Monitor, Chat and Settings remain. Bridge start/stop is kept minimal in Settings for recovery.
 
 Native Windows app: Catherine chat + call screen + phone/PC control over
 Tailscale. No browser. Tauri (Rust backend + React + Tailwind CSS + shadcn/ui frontend),

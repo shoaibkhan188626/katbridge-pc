@@ -126,6 +126,43 @@ export default function SettingsView() {
               Apply
             </Button>
           </SettingRow>
+          <SettingRow
+            title="PC bridge recovery"
+            desc="Start or stop kat-bridge.js on this PC if it is not answering"
+          >
+            <div className="flex gap-2">
+              <Button
+                onClick={() =>
+                  act("Bridge start requested", async () => {
+                    await ps(
+                      "$dir=Join-Path $env:LOCALAPPDATA 'KatBridge'; $js=Join-Path $dir 'kat-bridge.js'; " +
+                        "$listen=Get-NetTCPConnection -LocalPort 8788 -State Listen -ErrorAction SilentlyContinue; " +
+                        "if($listen){'already running'} elseif(Test-Path $js){ Start-Process -FilePath 'node.exe' " +
+                        "-ArgumentList ('\"' + $js + '\"') -WorkingDirectory $dir -WindowStyle Hidden; 'started hidden' } " +
+                        "else { 'kat-bridge.js not found' }"
+                    );
+                    setTimeout(poll, 1200);
+                    return "PC bridge started (hidden, no window)";
+                  })
+                }
+              >
+                Start bridge
+              </Button>
+              <Button
+                onClick={() =>
+                  act("Bridge stop requested", async () => {
+                    await ps(
+                      "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | Where-Object {$_.CommandLine -like '*kat-bridge*'} | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }; 'stopped'"
+                    );
+                    setTimeout(poll, 800);
+                    return "PC bridge stop requested";
+                  })
+                }
+              >
+                Stop bridge
+              </Button>
+            </div>
+          </SettingRow>
         </CardContent>
       </Card>
 
@@ -138,7 +175,7 @@ export default function SettingsView() {
         </CardHeader>
         <CardContent className="px-0">
           <SettingRow
-            title="KatBridge PC 2.2.0"
+            title="KatBridge PC 2.2.1"
             desc="Tauri · Rust + React + shadcn/ui · Prism/macOS look"
             first
           >
